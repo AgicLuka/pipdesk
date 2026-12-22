@@ -1,0 +1,243 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="PipDesk Lite" Width="1060" Height="706" MinWidth="790" MinHeight="540" Background="White"
+    FontFamily="Segoe UI" Foreground="#182C2B" FontSize="14" WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+    TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="ink" Color="#162B2A"/>
+    <SolidColorBrush x:Key="muted" Color="#596968"/>
+    <SolidColorBrush x:Key="green" Color="#116D60"/>
+    <Style x:Key="Heading" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Foreground" Value="{StaticResource muted}"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource ink}"/><Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#D6DEDA"/><Setter Property="Padding" Value="13,8"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="Box" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#42897D"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#137668"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".62"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".48"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <Grid Background="Transparent" Height="30">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+            <ContentPresenter Margin="0,0,9,0" VerticalAlignment="Center" />
+            <Border x:Name="Track" Grid.Column="1" CornerRadius="11" Width="40" Height="22" Background="#BAC5C4">
+              <Ellipse x:Name="Thumb" Height="16" Width="16" Fill="White" HorizontalAlignment="Left" Margin="3"/>
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="{StaticResource green}"/><Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".82"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#132527"/><Setter TargetName="Track" Property="BorderThickness" Value="1"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Padding" Value="10,6"/><Setter Property="Height" Value="34"/>
+      <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#C3D0CB"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Choice" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource muted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Segment" Background="Transparent" Padding="5,8" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent">
+            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Segment" Property="Background" Value="#156E62"/><Setter Property="Foreground" Value="White"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Segment" Property="BorderBrush" Value="#0A3631"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".85"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{StaticResource muted}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Line" BorderBrush="#E6EAE8" Background="Transparent" BorderThickness="0,0,0,2" Padding="2,10">
+            <ContentPresenter HorizontalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="{StaticResource green}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter TargetName="Line" Property="BorderBrush" Value="{StaticResource green}"/></Trigger>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Line" Property="Background" Value="#F1F6F5"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Background="White">
+    <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition/></Grid.RowDefinitions>
+    <Border BorderBrush="#D9E1DE" BorderThickness="0,0,0,1">
+      <DockPanel Margin="26,0" VerticalAlignment="Center">
+        <Image Name="Logo" Width="34" Height="34"/>
+        <TextBlock Text="PipDesk" FontSize="23" FontWeight="SemiBold" Margin="11,0,0,0" VerticalAlignment="Center"/>
+        <TextBlock Text="Lite" FontSize="15" Margin="7,5,0,0" Foreground="{StaticResource muted}" VerticalAlignment="Center"/>
+        <Button Name="HideApp" Content="Hide to tray" DockPanel.Dock="Right" Margin="22,0,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Ellipse Name="UsbLed" Width="9" Height="9" Fill="#CA944D" Margin="0,1,8,0"/>
+          <TextBlock Name="UsbStatus" Text="Finding display" Foreground="#465D57" VerticalAlignment="Center"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="56*"/><ColumnDefinition Width="44*"/></Grid.ColumnDefinitions>
+      <Border Background="#F3F5F4" BorderBrush="#DDE4E0" BorderThickness="0,0,1,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="24,22,24,16" MaxWidth="508">
+            <DockPanel Margin="4,0,4,16">
+              <TextBlock Text="Screen preview" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <CheckBox Name="Demo" HorizontalAlignment="Right" Content="Sample data" FontSize="13"/>
+            </DockPanel>
+            <Grid Height="342">
+              <Viewbox StretchDirection="DownOnly" Stretch="Uniform">
+                <Border Background="#1B2328" CornerRadius="16" Padding="9" BorderThickness="2" BorderBrush="#343F42">
+                  <Border.Effect><DropShadowEffect ShadowDepth="4" BlurRadius="12" Opacity=".22"/></Border.Effect>
+                  <Image Name="Panel" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor" SnapsToDevicePixels="True" Width="480" Height="320" AutomationProperties.Name="Display image"/>
+                </Border>
+              </Viewbox>
+            </Grid>
+            <DockPanel Margin="3,18,3,14" Height="36">
+              <Button Name="Clear" Content="Clear shown" ToolTip="Acknowledge only completed turns in this preview." DockPanel.Dock="Right" Margin="6,0,0,0"/>
+              <Button Name="Identify" Content="Hold to inspect" ToolTip="Hold the mouse button or Space for details." HorizontalAlignment="Right"/>
+            </DockPanel>
+            <Grid Margin="4,2,4,0" MinHeight="24">
+              <TextBlock Name="RestHint" Text="Hold to identify your sessions on this PC." Style="{StaticResource Note}" VerticalAlignment="Center"/>
+              <UniformGrid Name="KeyLegend" Visibility="Collapsed" Rows="1">
+                <TextBlock Name="Key0" FontWeight="SemiBold"/>
+                <TextBlock Name="Key1" FontWeight="SemiBold"/>
+                <TextBlock Name="Key2" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock Name="Key3" FontWeight="SemiBold"/>
+              </UniformGrid>
+            </Grid>
+            <DockPanel Margin="4,15,4,0">
+              <Button Name="SendDemo" Content="Test on USB · 15 s" DockPanel.Dock="Right" Visibility="Collapsed" Padding="10,7" Margin="10,0,0,0"/>
+              <TextBlock Name="PreviewHint" Style="{StaticResource Note}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBlock Name="Notice" Margin="4,6" Foreground="#934516" TextWrapping="Wrap" FontSize="13"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <Grid Grid.Column="1" Margin="25,24,25,18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel>
+          <UniformGrid Rows="1" Margin="0,0,0,17">
+            <RadioButton Name="NavScene" Style="{StaticResource Nav}" Content="Scene" GroupName="Section" IsChecked="True"/>
+            <RadioButton Name="NavWidgets" Style="{StaticResource Nav}" Content="Widgets" GroupName="Section"/>
+            <RadioButton Name="NavSources" Style="{StaticResource Nav}" Content="Sources" GroupName="Section"/>
+            <RadioButton Name="NavDevice" Style="{StaticResource Nav}" Content="Device" GroupName="Section"/>
+          </UniformGrid>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,3,0">
+          <Grid>
+            <StackPanel Name="SceneTab">
+              <TextBlock Text="Six sessions" Style="{StaticResource Heading}"/>
+              <UniformGrid Name="GridChoices" Columns="3" Margin="-3,8,-3,8"/>
+              <StackPanel Name="GridOptions" Visibility="Collapsed" Margin="0,0,0,14">
+                <DockPanel Margin="0,0,0,8">
+                  <ComboBox Name="GridPalette" DockPanel.Dock="Right" Width="190" AutomationProperties.Name="Tile colors"/>
+                  <TextBlock Text="Tile colors" VerticalAlignment="Center"/>
+                </DockPanel>
+                <CheckBox Name="GridMotion" Content="Animate tiles" Margin="0,0,0,4"/>
+                <DockPanel Name="GridExampleCount" Visibility="Collapsed" Margin="0,3,0,3">
+                  <ComboBox Name="ExampleCount" DockPanel.Dock="Right" Width="76" AutomationProperties.Name="Sample sessions"/>
+                  <TextBlock Text="Sample sessions" VerticalAlignment="Center"/>
+                </DockPanel>
+                <CheckBox Name="LongExamples" Content="Extra-long sample names" Visibility="Collapsed" Margin="0,3,0,3"/>
+                <TextBlock Name="GridHint" Style="{StaticResource Note}" Margin="0,3,0,0"/>
+              </StackPanel>
+              <TextBlock Text="Other themes" Style="{StaticResource Heading}"/>
+              <UniformGrid Name="ThemeChoices" Columns="4" Margin="-3,10,-3,13"/>
+              <TextBlock Name="ActivityLabel" Text="Companion" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+              <ComboBox Name="Activity" AutomationProperties.Name="Animation"/>
+              <TextBlock Name="MotionHint" Style="{StaticResource Note}" Margin="0,6,0,13"/>
+              <Border Height="1" Background="#DFE6E2" Margin="0,2,0,11"/>
+              <TextBlock Text="Layout presets" Style="{StaticResource Heading}"/>
+              <TextBlock Text="Take your scene and widgets to another PC. Location and account settings stay here." Style="{StaticResource Note}" Margin="0,4,0,11"/>
+              <StackPanel Orientation="Horizontal">
+                <Button Name="Export" Background="#146C60" Foreground="White" BorderBrush="#146C60" Content="Export preset"/>
+                <Button Name="Import" Content="Import" Margin="8,0"/>
+                <Button Name="Reset" Content="Reset layout"/>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Name="WidgetsTab" Visibility="Collapsed">
+              <TextBlock Text="Top row" Style="{StaticResource Heading}"/>
+              <TextBlock Text="Switch on the details you want. Use the arrows to change their order." Style="{StaticResource Note}" Margin="0,5,0,8"/>
+              <StackPanel Name="WidgetChoices"/>
+              <CheckBox Name="Hour12" Content="12-hour clock" Margin="0,8,0,0"/>
+              <CheckBox Name="Fahrenheit" Content="Fahrenheit" Margin="0,3,0,0"/>
+              <StackPanel Name="WeatherPanel" Margin="0,10,0,0">
+                <TextBlock Text="Weather location" Style="{StaticResource Heading}"/>
+                <TextBlock Text="Personal use · Search sends a city to Open-Meteo. Selecting a result shares city coordinates for updates." Style="{StaticResource Note}" Margin="0,5,0,7"/>
+                <DockPanel>
+                  <Button Name="Search" Content="Search" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+                  <TextBox Name="City" MaxLength="90" VerticalContentAlignment="Center" Padding="8,2" BorderBrush="#B7C7C4" AutomationProperties.Name="City name"/>
+                </DockPanel>
+                <ComboBox Name="Results" Visibility="Collapsed" Margin="0,7,0,0" AutomationProperties.Name="Select a location"/>
+                <TextBlock Name="WeatherInfo" TextWrapping="Wrap" Foreground="#126558" Margin="0,5,0,0" FontSize="13"/>
+                <TextBlock Style="{StaticResource Note}"><Hyperlink Name="Attribution" Foreground="#176F67">Weather data by Open-Meteo</Hyperlink></TextBlock>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Name="SourcesTab" Visibility="Collapsed">
+              <TextBlock Text="Session sources" Style="{StaticResource Heading}"/>
+              <TextBlock Style="{StaticResource Note}" Text="Choose which tools share the screen. Only this Windows profile is monitored." Margin="0,4,0,9"/>
+              <StackPanel Name="SourceChoices"/>
+                <TextBlock Text="Codex and Antigravity use recent status records. Gemini CLI estimates activity from local chat file events." Style="{StaticResource Note}" Margin="0,6,0,9"/>
+              <TextBlock Text="Claude data folder" Style="{StaticResource Heading}"/>
+              <TextBlock Name="FolderLabel" Style="{StaticResource Note}" Margin="0,4,0,9"/>
+              <StackPanel Orientation="Horizontal">
+                <Button Name="Folder" Content="Choose folder"/>
+                <Button Name="DefaultFolder" Margin="8,0,0,0" Content="Use default"/>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Name="DeviceTab" Visibility="Collapsed">
+              <DockPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="Brightness"/>
+                <TextBlock Name="BrightnessValue" HorizontalAlignment="Right" Foreground="#116D60"/>
+              </DockPanel>
+              <Slider Name="Brightness" Minimum="10" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,9,0,12" AutomationProperties.Name="Screen brightness"/>
+              <TextBlock Text="Orientation" Style="{StaticResource Heading}" Margin="0,0,0,7"/>
+              <DockPanel>
+                <Button Name="Redraw" Content="Redraw screen" DockPanel.Dock="Right" Margin="9,0,0,0" Padding="10,5" ToolTip="Replace the entire USB image if you see lines or old content."/>
+                <ComboBox Name="Orient" AutomationProperties.Name="Screen orientation"/>
+              </DockPanel>
+              <DockPanel Margin="0,13,0,0">
+                <ComboBox Name="RowCount" DockPanel.Dock="Right" Width="95" AutomationProperties.Name="Sessions on screen"/>
+                <TextBlock Text="Sessions on screen" VerticalAlignment="Center" ToolTip="More sessions means shorter rows and smaller text. Extra sessions rotate every eight seconds. Requests and completions take priority."/>
+              </DockPanel>
+              <TextBlock Name="GridCountNote" Visibility="Collapsed" Style="{StaticResource Note}" Margin="0,3,0,4" Text="This theme uses six slots. Your other themes keep their row count."/>
+              <CheckBox Name="Flash" Content="Flash when a session needs you or finishes" Margin="0,8,0,0" ToolTip="The backlight flashes and that session fills the panel. Works with the Focus theme."/>
+              <CheckBox Name="Sound" Content="Sound when a session needs you or finishes" Margin="0,8,0,0"/>
+              <CheckBox Name="MaskPanel" Content="Hide session names on the screen" Margin="0,8,0,0" ToolTip="Shows a short code instead of each name. Names are always hidden while Windows is locked."/>
+              <CheckBox Name="Titles" Content="Hide names when inspecting" Margin="0,8,0,0"/>
+              <CheckBox Name="Portable" Content="Keep layout next to PipDesk.exe" Margin="0,8,0,0" ToolTip="Carry layout, brightness and rotation. Personal settings and weather permission stay on this PC."/>
+              <CheckBox Name="AutoStart" Content="Start when I sign in" Margin="0,8,0,9"/>
+              <TextBlock Text="Close to keep running in the tray." Style="{StaticResource Note}" Margin="0,0,0,9"/>
+              <Button Name="Quit" HorizontalAlignment="Left" Content="Quit PipDesk"/>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

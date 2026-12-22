@@ -1,0 +1,13 @@
+[
+  {"Name":"Focus","Scene":"focus","Colors":["0B0F14","1E2630","4F7396","FF9F1C","3DDC97","8A98A6","F2F5F8","2A1500"]},
+  {"Name":"Slavic Crew","Scene":"crew","Colors":["0B0F17","131924","38BDF8","FB923C","1A1524","11201B","253042","0B0F17"]},
+  {"Name":"Executive","Scene":"pro","Colors":["0F141B","161D27","38BDF8","FB923C","1B2430","131A24","243040","0F141B"]},
+  {"Name":"Minimal","Scene":"minimal","Colors":["0A0D12","10151C","38BDF8","FB923C","151C25","10151D","1E2733","0A0D12"]},
+  {"Name":"Drava","Scene":"river","Colors":["08131F","0F2334","F2E7CB","1F3B4A","07111A","10283A","1E3346","0A1620"]},
+  {"Name":"Horizon","Scene":"mountains","Colors":["172847","85688A","FFAC77","FFE1A8","A66D7B","594F70","293B54","101F2C"]},
+  {"Name":"Fjord","Scene":"forest","Colors":["05283A","2C7685","92DCC8","E2F8DD","518F90","276170","173F4B","0A232C"]},
+  {"Name":"Midnight","Scene":"city","Colors":["100F30","474585","D58AAA","FFEAC7","655784","433864","26284D","11162F"]},
+  {"Name":"Workshop","Scene":"workshop","Colors":["101E31","302218","0F2526","191D25","291E28","0C141F","CAD4E0","F7FAFF"]},
+  {"Name":"Signal","Scene":"signal","Colors":["141C28","302218","142321","1A1E26","241C23","0C141F","B6C3D1","F7FAFF"]},
+  {"Name":"Circuit","Scene":"circuit","Colors":["0E2038","261925","0A252B","151D2B","241929","0C141F","CCD8E5","F7FAFF"]}
+]

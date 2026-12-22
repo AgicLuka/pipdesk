@@ -1,0 +1,10 @@
+# Build outputs and backups
+*.exe
+*.zip
+*.pdb
+preview/*
+
+# Per-user and portable sidecars can contain sensitive local choices
+PipDesk.settings.json
+PipDesk.settings.json.*.tmp
+
